@@ -94,14 +94,12 @@ export function KineticSecurityScene({
           <div className="kinetic-header">
             <div className="caption-strip caption-strip--paper">
               <span className="caption-strip__kicker">
-                {locale === 'tr'
-                  ? 'PERDE IV · SAVUNMA KAREKODU'
-                  : 'ACT IV · REDACT & VERIFY'}
+                04 · {locale === 'tr' ? 'TARAYICI' : 'SCANNER'}
               </span>
               <h2 id="security-beat-heading" className="caption-strip__title">
                 {locale === 'tr'
-                  ? 'Veriyi sakla. İmzayı doğrula. Sinyali yakala.'
-                  : 'Mask the payload. Verify the stamp. Catch the signal.'}
+                  ? 'Sakla. Doğrula. Yakala.'
+                  : 'Mask. Verify. Catch.'}
               </h2>
             </div>
 

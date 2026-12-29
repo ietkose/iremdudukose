@@ -1,14 +1,14 @@
 :root {
-  /* V2 Unplugged Graphic Novel 6-Color Palette */
-  --ink: #0e0d12;
-  --ink-soft: #19171e;
-  --paper: #f0e6d2;
-  --paper-deep: #e3d4b8;
-  --amber: #d9822b;
-  --amber-bright: #e5a952;
+  /* V3 Midnight Navy Noir Graphic Novel Palette (Zero orange/brown) */
+  --ink: #080a10;
+  --ink-soft: #0d1526;
+  --paper: #eceff4;
+  --paper-deep: #dbe4f0;
+  --amber: #2563eb;
+  --amber-bright: #60a5fa;
   --crimson: #94262e;
-  --deep-blue: #152842;
-  --cobalt: #234a7a;
+  --deep-blue: #091326;
+  --cobalt: #1d4ed8;
   --neon: #39ff88;
 
   /* Typography */
@@ -20,7 +20,7 @@
   --border-ink: 3px solid var(--ink);
   --shadow-ink: 7px 7px 0 var(--ink);
   --shadow-ink-sm: 4px 4px 0 var(--ink);
-  --shadow-amber: 7px 7px 0 var(--amber);
+  --shadow-amber: 7px 7px 0 var(--cobalt);
   --shadow-neon: 6px 6px 0 var(--neon);
 }
 
@@ -57,13 +57,13 @@ body {
   background-size: 5px 5px;
 }
 
-/* Subtle Cel-Shaded Ambient 3D Layer */
+/* Studio-Lit 3D Relics Layer (above art backdrops, never obscuring readable copy) */
 .scene-layer {
   position: fixed;
   inset: 0;
-  z-index: 20;
+  z-index: 12;
   pointer-events: none;
-  opacity: 0.72;
+  opacity: 0.92;
 }
 
 /* Skip Link */
@@ -313,17 +313,18 @@ body {
   color: var(--ink);
 }
 
-.orb-cue--amber {
-  background: var(--amber);
-  color: var(--ink);
+.orb-cue--cobalt {
+  background: var(--cobalt);
+  color: var(--paper);
   border-color: var(--ink);
   width: 102px;
   height: 102px;
 }
 
-.orb-cue--amber:hover,
-.orb-cue--amber:focus-visible {
-  background: var(--paper);
+.orb-cue--cobalt:hover,
+.orb-cue--cobalt:focus-visible {
+  background: var(--neon);
+  color: var(--ink);
 }
 
 /* Inset PiP Mini Manga Panel */
@@ -345,7 +346,7 @@ body {
 
 .pip-panel:hover {
   transform: translate(-3px, -3px);
-  box-shadow: 9px 9px 0 var(--amber);
+  box-shadow: 9px 9px 0 var(--cobalt);
 }
 
 .pip-panel img {
@@ -361,7 +362,7 @@ body {
   bottom: 6px;
   padding: 2px 6px;
   background: var(--ink);
-  color: var(--amber-bright);
+  color: var(--neon);
   font-family: var(--font-mono);
   font-size: 0.62rem;
   font-weight: 700;
@@ -383,9 +384,9 @@ body {
   transform: rotate(-2deg);
 }
 
-.sfx-stamp--amber {
-  background: var(--amber);
-  color: var(--ink);
+.sfx-stamp--cobalt {
+  background: var(--cobalt);
+  color: var(--paper);
   border-color: var(--ink);
 }
 
@@ -407,14 +408,15 @@ body {
 }
 
 .btn-comic--primary {
-  background: var(--amber);
-  color: var(--ink);
+  background: var(--cobalt);
+  color: var(--paper);
   box-shadow: var(--shadow-ink-sm);
 }
 
 .btn-comic--primary:hover,
 .btn-comic--primary:focus-visible {
-  background: var(--amber-bright);
+  background: var(--neon);
+  color: var(--ink);
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 var(--ink);
   outline: none;
@@ -554,7 +556,7 @@ body {
 
 .scene-hud {
   position: relative;
-  z-index: 5;
+  z-index: 22;
   height: 100%;
   max-width: 1280px;
   margin: 0 auto;
@@ -1269,9 +1271,9 @@ body {
   justify-content: center;
   padding: 88px clamp(16px, 4vw, 48px) 36px;
   background:
-    radial-gradient(circle at 50% 35%, rgba(217, 130, 43, 0.18), transparent 52%),
-    radial-gradient(circle at 18% 80%, rgba(21, 40, 66, 0.35), transparent 55%),
-    var(--ink);
+    radial-gradient(circle at 50% 35%, rgba(37, 99, 235, 0.24), transparent 52%),
+    radial-gradient(circle at 18% 80%, rgba(148, 38, 46, 0.22), transparent 55%),
+    var(--deep-blue);
 }
 
 .backcover-card {

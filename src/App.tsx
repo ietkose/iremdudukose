@@ -8,7 +8,6 @@ import {
   SITE_LINKS,
   STORY_CHAPTERS,
   type StoryPanelChapter,
-  UI_COPY,
 } from './data/storyContent'
 import { scrollStore } from './motion/scrollStore'
 import { useGraphicsTier } from './scene/useGraphicsTier'
@@ -61,8 +60,8 @@ export default function App() {
   const { isStatic, forceStatic, toggleTier } = useGraphicsTier()
 
   const siberayChapter = STORY_CHAPTERS[0]
-  const altarChapters = STORY_CHAPTERS.slice(1) // minisoc, kvkk, cnc, semaphore
-  const securityChapters = STORY_CHAPTERS.slice(1, 4) // minisoc, kvkk, cnc
+  const altarChapters = STORY_CHAPTERS.slice(1)
+  const securityChapters = STORY_CHAPTERS.slice(1, 4)
   const semaphoreChapter = STORY_CHAPTERS[4]
 
   useEffect(() => {
@@ -73,7 +72,6 @@ export default function App() {
     scrollStore.motionPaused = motionPaused
   }, [motionPaused])
 
-  // Smooth scroll + compositor-friendly scroll progress tracking for Z-zoom scenes
   useEffect(() => {
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
@@ -157,10 +155,9 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#portal">
-        {UI_COPY.cover.skipToStory[locale]}
+        {locale === 'tr' ? 'Hikayeye geç' : 'Jump to story'}
       </a>
 
-      {/* Decorative Analog Paper Grain & Optional Cel-Shaded 3D Embers */}
       <div className="paper-grain" aria-hidden="true" />
       {!isStatic && (
         <Suspense fallback={null}>
@@ -168,7 +165,6 @@ export default function App() {
         </Suspense>
       )}
 
-      {/* Ultra-minimal Graphic Novel Chrome */}
       <MinimalChrome
         locale={locale}
         onToggleLocale={() => setLocale((l) => (l === 'tr' ? 'en' : 'tr'))}
@@ -184,13 +180,13 @@ export default function App() {
 
       <main className="film-main">
         {/* ============================================================
-            SCENE 00 — PROLOGUE: THE SPARK (echoing v1 00:00–00:02)
+            SCENE 00 — PROLOGUE: THE SPARK (Minimal, zero CV clutter)
             ============================================================ */}
         <section id="cover" ref={coverRef} className="stage-pin stage-pin--cover" aria-labelledby="hero-title">
           <div className="stage-sticky">
             <div className="full-art" aria-hidden="true">
               <img
-                src={`${import.meta.env.BASE_URL}art/v2-reach.webp`}
+                src={`${import.meta.env.BASE_URL}art/v3-reach.webp`}
                 alt=""
                 fetchPriority="high"
                 style={{ transform: `scale(${coverScale})` }}
@@ -199,42 +195,32 @@ export default function App() {
             </div>
 
             <div className="scene-hud scene-hud--cover">
-              {/* Top-left crisp narrator box */}
               <div className="caption-strip caption-strip--paper">
-                <span className="caption-strip__kicker">
-                  {locale === 'tr'
-                    ? 'SAYI #01 · KONYA, TÜRKİYE'
-                    : 'ISSUE #01 · KONYA, TÜRKİYE'}
-                </span>
+                <span className="caption-strip__kicker">ISSUE #01 · MIDNIGHT</span>
                 <p className="caption-strip__line">
                   {locale === 'tr'
-                    ? 'Bazen karanlıkta tek bir sinyal her şeyi başlatır.'
-                    : 'Sometimes one spark in the dark wakes the whole system.'}
+                    ? 'Tek bir kıvılcım. Gerisi oyun.'
+                    : 'One spark. Everything else is play.'}
                 </p>
               </div>
 
-              {/* Monumental Comic Title Block */}
               <div className="hero-lockup">
                 <h1 id="hero-title" className="hero-lockup__title">
                   <span>İREM DUDU</span>
                   <span className="hero-lockup__accent">KÖSE</span>
                 </h1>
-                <p className="hero-lockup__roles">{UI_COPY.cover.roles[locale]}</p>
-                <div className="hero-lockup__meta">
-                  <span className="signal-badge">
-                    <span className="signal-badge__dot" aria-hidden="true" />
-                    {UI_COPY.cover.availability[locale]}
-                  </span>
-                  <span className="mood-whisper">{UI_COPY.cover.moodNote[locale]}</span>
-                </div>
+                <p className="hero-lockup__roles">
+                  {locale === 'tr'
+                    ? 'Gece yarısı kodlanan sistemler ve küçük dünyalar.'
+                    : 'Systems and quiet worlds built after midnight.'}
+                </p>
               </div>
 
-              {/* Bottom row: PiP inset mini-frame + circular scroll hotspot */}
               <div className="cover-bottom-bar">
-                <a href="#epilogue" className="pip-panel" title={locale === 'tr' ? 'Unplugged sahne & İletişim' : 'Unplugged stage & Contact'}>
+                <a href="#semaphore" className="pip-panel" title="Drunken Semaphore">
                   <img
-                    src={`${import.meta.env.BASE_URL}art/cover-unplugged.webp`}
-                    alt={locale === 'tr' ? 'Unplugged çalışma masası mini manga karesi' : 'Unplugged desk mini manga inset'}
+                    src={`${import.meta.env.BASE_URL}art/v3-semaphore.webp`}
+                    alt={locale === 'tr' ? 'Gece çalışma odası mini karesi' : 'Midnight room mini inset'}
                   />
                   <span className="pip-panel__tag">UNPLUGGED · LIVE</span>
                 </a>
@@ -249,53 +235,51 @@ export default function App() {
         </section>
 
         <InkWipeTransition
-          topColor="#0e0d12"
-          bottomColor="#f0e6d2"
-          inkColor="#0e0d12"
+          topColor="#091326"
+          bottomColor="#eceff4"
+          inkColor="#080a10"
           accentColor="#39ff88"
           variant="sweep-down"
         />
 
         {/* ============================================================
-            SCENE 01 — THE PORTAL (echoing v1 00:03)
+            SCENE 01 — THE PORTAL (Pure visual splash, 4-word line)
             ============================================================ */}
         <section id="portal" className="full-splash full-splash--paper" aria-labelledby="portal-heading">
           <div className="portal-frame">
             <img
-              src={`${import.meta.env.BASE_URL}art/v2-portal.webp`}
+              src={`${import.meta.env.BASE_URL}art/v3-portal.webp`}
               alt={
                 locale === 'tr'
-                  ? 'Bordo ve amber güneş portalının içinde duran siluet manga sahnesi'
-                  : 'Silhouette framed inside a glowing crimson and amber sun portal'
+                  ? 'Lacivert ve bordo tutulma portalı önünde siluet'
+                  : 'Silhouette standing before a crimson and midnight-blue eclipse portal'
               }
               decoding="async"
             />
             <div className="portal-caption-bar">
               <div className="caption-strip caption-strip--paper">
-                <span className="caption-strip__kicker">
-                  {locale === 'tr' ? 'PERDE I · EŞİK' : 'ACT I · THE THRESHOLD'}
-                </span>
+                <span className="caption-strip__kicker">01 · {locale === 'tr' ? 'EŞİK' : 'THRESHOLD'}</span>
                 <h2 id="portal-heading" className="caption-strip__title">
                   {locale === 'tr'
-                    ? 'Bu bir CV değil — dört eser ve bir saha hikayesi.'
-                    : 'Not a CV — four selected artifacts and one field story.'}
+                    ? 'CV yok. Sadece keşfet.'
+                    : 'No CV. Just explore.'}
                 </h2>
               </div>
-              <span className="sfx-stamp">01 · ENTER</span>
+              <span className="sfx-stamp">ENTER</span>
             </div>
           </div>
         </section>
 
         <InkWipeTransition
-          topColor="#f0e6d2"
-          bottomColor="#0e0d12"
-          inkColor="#0e0d12"
-          accentColor="#94262e"
+          topColor="#eceff4"
+          bottomColor="#091326"
+          inkColor="#080a10"
+          accentColor="#2563eb"
           variant="sweep-down"
         />
 
         {/* ============================================================
-            SCENE 02 — CORRIDOR DOLLY: SİBERAY 6 → 81 İL (echoing v1 00:05–00:08)
+            SCENE 02 — CORRIDOR DOLLY: SİBERAY 6 → 81 İL
             ============================================================ */}
         <section
           id="siberay"
@@ -306,7 +290,7 @@ export default function App() {
           <div className="stage-sticky">
             <div className="full-art" aria-hidden="true">
               <img
-                src={`${import.meta.env.BASE_URL}art/v2-corridor.webp`}
+                src={`${import.meta.env.BASE_URL}art/v3-corridor.webp`}
                 alt=""
                 decoding="async"
                 style={{
@@ -320,73 +304,47 @@ export default function App() {
               <div className="corridor-top-row">
                 <div className="caption-strip caption-strip--ink">
                   <span className="caption-strip__kicker caption-strip__kicker--neon">
-                    {siberayChapter.actTag[locale]}
+                    02 · SİBERAY
                   </span>
                   <h2 id="siberay-heading" className="corridor-title">
-                    SİBERAY · <span className="corridor-title__neon">6 → 81</span>
+                    6 → <span className="corridor-title__neon">81</span> {locale === 'tr' ? 'İL' : 'CITIES'}
                   </h2>
-                </div>
-
-                <div className="caption-strip caption-strip--paper corridor-narration">
-                  <p className="caption-strip__line">
-                    {locale === 'tr'
-                      ? 'Siber Güvenlik Topluluk Başkanı olarak farkındalığı slaytlardan çıkarıp dokunmatik kiosk ekranlarına taşıdım.'
-                      : 'As Cybersecurity Community President, I took awareness off slides and onto public touchscreen kiosks.'}
-                  </p>
                 </div>
               </div>
 
               <div className="corridor-bottom-row">
-                <div className="corridor-metrics">
-                  <div className="metric-chip metric-chip--neon">
-                    <strong>6 → 81</strong>
-                    <span>{locale === 'tr' ? 'İlde APK Kiosk Oyunu' : 'Provinces (APK Kiosk)'}</span>
-                  </div>
-                  <div className="metric-chip">
-                    <strong>{locale === 'tr' ? '~30/hf' : '~30/wk'}</strong>
-                    <span>{locale === 'tr' ? 'Uygulamalı Atölye' : 'Hands-on Labs'}</span>
-                  </div>
-                  <div className="metric-chip">
-                    <strong>70+</strong>
-                    <span>{locale === 'tr' ? 'Yeni Aktif Üye' : 'Active Members'}</span>
-                  </div>
+                <div className="caption-strip caption-strip--paper corridor-narration">
+                  <p className="caption-strip__line">
+                    {locale === 'tr'
+                      ? '6 ilde oynanan, 81 ile yayılan siber güvenlik kiosk oyunu.'
+                      : 'A cybersecurity kiosk game live in 6 provinces, rolling out to 81.'}
+                  </p>
                 </div>
 
-                <div className="corridor-right-cluster">
-                  <button
-                    type="button"
-                    id="detail-btn-siberay"
-                    className="orb-cue orb-cue--neon"
-                    onClick={() => setActiveModal(siberayChapter)}
-                  >
-                    <BookOpen size={15} aria-hidden="true" />
-                    <span>{locale === 'tr' ? 'DOSYAYI AÇ' : 'OPEN FILE'}</span>
-                  </button>
-
-                  <figure className="pip-panel pip-panel--wide" style={{ margin: 0 }}>
-                    <img
-                      src={`${import.meta.env.BASE_URL}art/siberay-horizon.webp`}
-                      alt={siberayChapter.imageAlt[locale]}
-                      decoding="async"
-                    />
-                    <span className="pip-panel__tag">EGM SİBERAY · APK</span>
-                  </figure>
-                </div>
+                <button
+                  type="button"
+                  id="detail-btn-siberay"
+                  className="orb-cue orb-cue--neon"
+                  onClick={() => setActiveModal(siberayChapter)}
+                >
+                  <BookOpen size={15} aria-hidden="true" />
+                  <span>{locale === 'tr' ? 'HİKAYE' : 'STORY'}</span>
+                </button>
               </div>
             </div>
           </div>
         </section>
 
         <InkWipeTransition
-          topColor="#0e0d12"
-          bottomColor="#f0e6d2"
-          inkColor="#0e0d12"
-          accentColor="#d9822b"
+          topColor="#091326"
+          bottomColor="#eceff4"
+          inkColor="#080a10"
+          accentColor="#2563eb"
           variant="sweep-up"
         />
 
         {/* ============================================================
-            SCENE 03 — THE ALTAR OF 4 ARTIFACTS (echoing v2 00:00–00:02)
+            SCENE 03 — THE ALTAR OF 4 ARTIFACTS
             ============================================================ */}
         <ArtifactAltar
           chapters={altarChapters}
@@ -395,15 +353,15 @@ export default function App() {
         />
 
         <InkWipeTransition
-          topColor="#e3d4b8"
-          bottomColor="#152842"
-          inkColor="#0e0d12"
+          topColor="#dbe4f0"
+          bottomColor="#091326"
+          inkColor="#080a10"
           accentColor="#39ff88"
           variant="sweep-down"
         />
 
         {/* ============================================================
-            SCENE 04 — KINETIC SECURITY BEAT (echoing v2 00:03–00:05)
+            SCENE 04 — KINETIC SECURITY SCANNER
             ============================================================ */}
         <KineticSecurityScene
           chapters={securityChapters}
@@ -412,24 +370,24 @@ export default function App() {
         />
 
         <InkWipeTransition
-          topColor="#152842"
-          bottomColor="#f0e6d2"
-          inkColor="#0e0d12"
+          topColor="#091326"
+          bottomColor="#eceff4"
+          inkColor="#080a10"
           accentColor="#94262e"
           variant="split"
         />
 
         {/* ============================================================
-            SCENE 05 — THE EYE CUT: MANGA TENSION STRIP (echoing v2 00:07)
+            SCENE 05 — THE EYE CUT
             ============================================================ */}
         <section id="eyes-cut" ref={eyesRef} className="eyes-beat" aria-label={locale === 'tr' ? 'Dramatik odak karesi' : 'Dramatic focus beat'}>
           <div className="eyes-strip-frame">
             <img
-              src={`${import.meta.env.BASE_URL}art/v2-eyes-strip.webp`}
+              src={`${import.meta.env.BASE_URL}art/v3-eyes.webp`}
               alt={
                 locale === 'tr'
-                  ? 'Neon yeşil ve amber ışık yansıyan keskin manga gözleri yakın çekim şeridi'
-                  : 'Extreme close-up manga eyes strip reflecting neon green and warm amber light'
+                  ? 'Neon yeşil ve kobalt ışık yansıyan keskin manga gözleri yakın çekim şeridi'
+                  : 'Extreme close-up manga eyes strip reflecting neon green and cobalt light'
               }
               decoding="async"
               style={{ transform: `scale(${eyeScale})` }}
@@ -443,13 +401,13 @@ export default function App() {
         </section>
 
         {/* ============================================================
-            SCENE 06 — SPLASH CLIMAX: DRUNKEN SEMAPHORE (echoing v2 00:08–00:09)
+            SCENE 06 — MIDNIGHT ROOM: DRUNKEN SEMAPHORE
             ============================================================ */}
         <section id="semaphore" className="full-splash full-splash--semaphore" aria-labelledby="semaphore-heading">
           <div className="semaphore-stage">
             <div className="full-art" aria-hidden="true">
               <img
-                src={`${import.meta.env.BASE_URL}art/semaphore-room.webp`}
+                src={`${import.meta.env.BASE_URL}art/v3-semaphore.webp`}
                 alt=""
                 decoding="async"
               />
@@ -459,22 +417,18 @@ export default function App() {
             <div className="scene-hud scene-hud--semaphore">
               <div className="semaphore-top">
                 <div className="caption-strip caption-strip--paper">
-                  <span className="caption-strip__kicker">
-                    {locale === 'tr'
-                      ? 'PERDE V · ÇİFT PLATFORMLU CANLI ÜRÜN'
-                      : 'ACT V · DUAL-PLATFORM LIVE RELEASE'}
-                  </span>
+                  <span className="caption-strip__kicker">05 · WEB + CHROME MV3</span>
                   <h2 id="semaphore-heading" className="semaphore-title">
                     DRUNKEN SEMAPHORE
                   </h2>
                   <p className="caption-strip__line">
                     {locale === 'tr'
-                      ? 'Sıfır framework. Hem canlı Firebase web konsolu (8 oda · 8 kanallı Web Audio) hem de Chrome Manifest V3 eklentisi.'
-                      : 'Zero frameworks. Both a live Firebase web console (8 rooms · 8-ch Web Audio) and a Chrome Manifest V3 extension.'}
+                      ? 'Yağmurlu geceler için 8 odalı odak konsolu.'
+                      : 'An 8-room focus console for rainy nights.'}
                   </p>
                 </div>
 
-                <span className="sfx-stamp sfx-stamp--amber">CLICK—HUM…</span>
+                <span className="sfx-stamp sfx-stamp--cobalt">CLICK—HUM…</span>
               </div>
 
               <div className="semaphore-actions">
@@ -482,9 +436,9 @@ export default function App() {
                   href={SITE_LINKS.drunkenLive}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="orb-cue orb-cue--amber"
+                  className="orb-cue orb-cue--cobalt"
                 >
-                  <span>{locale === 'tr' ? 'CANLI AÇ' : 'LIVE APP'}</span>
+                  <span>{locale === 'tr' ? 'ODAYA GİR' : 'ENTER'}</span>
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
 
@@ -496,7 +450,7 @@ export default function App() {
                     onClick={() => setActiveModal(semaphoreChapter)}
                   >
                     <BookOpen size={15} aria-hidden="true" />
-                    <span>{UI_COPY.openDetail[locale]}</span>
+                    <span>{locale === 'tr' ? 'DETAY' : 'DETAILS'}</span>
                   </button>
 
                   <a
@@ -505,7 +459,7 @@ export default function App() {
                     rel="noopener noreferrer"
                     className="btn-comic btn-comic--secondary"
                   >
-                    <span>{locale === 'tr' ? 'Web + Chrome MV3 Kodu' : 'Web + Chrome MV3 Repo'}</span>
+                    <span>GitHub</span>
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
                 </div>
@@ -515,35 +469,36 @@ export default function App() {
         </section>
 
         <InkWipeTransition
-          topColor="#0e0d12"
-          bottomColor="#0e0d12"
-          inkColor="#f0e6d2"
-          accentColor="#d9822b"
+          topColor="#080a10"
+          bottomColor="#091326"
+          inkColor="#eceff4"
+          accentColor="#2563eb"
           variant="sweep-up"
         />
 
         {/* ============================================================
-            SCENE 07 — BACK COVER / EPILOGUE
+            SCENE 07 — BACK COVER (Playful, minimal, zero CV dump)
             ============================================================ */}
         <section id="epilogue" className="backcover-section" aria-labelledby="epilogue-heading">
           <div className="backcover-card">
             <div className="backcover-head">
               <span className="signal-badge">
                 <span className="signal-badge__dot" aria-hidden="true" />
-                {UI_COPY.cover.availability[locale]}
+                ISSUE #01 · END
               </span>
-              <span className="backcover-page">07 / 07 · BACK COVER</span>
+              <span className="backcover-page">07 / 07</span>
             </div>
 
             <h2 id="epilogue-heading" className="backcover-title">
-              {UI_COPY.epilogue.title[locale]}
+              {locale === 'tr'
+                ? 'Bir sonraki sahneyi beraber çizelim.'
+                : 'Let’s draw the next scene together.'}
             </h2>
-            <p className="backcover-body">{UI_COPY.epilogue.body[locale]}</p>
 
             <div className="backcover-actions">
               <a href={`mailto:${SITE_LINKS.email}`} className="btn-comic btn-comic--primary">
                 <Mail size={16} aria-hidden="true" />
-                <span>{UI_COPY.epilogue.ctaEmail[locale]}</span>
+                <span>{locale === 'tr' ? 'Selam Ver' : 'Say Hello'}</span>
               </a>
               <a
                 href={SITE_LINKS.linkedin}
@@ -566,18 +521,11 @@ export default function App() {
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
-
-            <div className="backcover-archive">
-              <span>{UI_COPY.epilogue.archiveNote[locale]} </span>
-              <a href={SITE_LINKS.github} target="_blank" rel="noopener noreferrer">
-                {UI_COPY.epilogue.archiveLink[locale]}
-              </a>
-            </div>
           </div>
 
           <footer className="site-footer">
-            <span>{UI_COPY.epilogue.footerLine[locale]}</span>
-            <span>{UI_COPY.epilogue.metaLine[locale]}</span>
+            <span>© 2026 İrem Dudu Köse</span>
+            <span>♪ The Man Who Sold the World (Live)</span>
           </footer>
         </section>
       </main>

@@ -449,7 +449,7 @@ export const STORY_CHAPTERS: StoryPanelChapter[] = [
       tr: 'İzometrik Odak Konsolu & Chrome Uzantısı',
       en: 'Isometric Focus OS & Chrome Extension',
     },
-    image: 'art/semaphore-room.webp',
+    image: 'art/v3-semaphore.webp',
     imageAlt: {
       tr: 'Yağmurlu pencere önünde sıcak masa lambası, kasetçalar ve uyuyan kedi içeren manga çalışma odası illüstrasyonu',
       en: 'Colored manga illustration of a cozy rain-lit study room with warm lamp, cassette deck, coffee, and sleeping cat',
