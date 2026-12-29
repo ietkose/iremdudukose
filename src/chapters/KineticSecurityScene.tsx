@@ -1,34 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { type Locale, type StoryPanelChapter } from '../data/storyContent'
+import { type StoryPanelChapter } from '../data/storyContent'
+import { USER_COPY } from '../data/userCopy'
 
 interface KineticSecuritySceneProps {
-  chapters: StoryPanelChapter[] // minisoc, kvkk, cnc
-  locale: Locale
+  chapters: StoryPanelChapter[]
   onOpenDetail: (chapter: StoryPanelChapter) => void
 }
 
-const TELEMETRY_ROWS = [
-  {
-    source: 'KVKK · MOD-97',
-    raw: 'TR33 0006 1005 1978 6457 8413 26',
-    masked: '[IBAN_HMAC::7f9a…e21c] · ZERO_PII',
-  },
-  {
-    source: 'CNC · QR-LOCK',
-    raw: 'TOOL-8841.sig=bad_clone_attempt',
-    masked: '[BREACH_BLOCKED · CUSTODY_LOCKED]',
-  },
-  {
-    source: 'MINI-SOC · WAF',
-    raw: '192.168.14.9 → 401 × 27 / 30s',
-    masked: '[CORRELATED · ENTITY_RISK: 94/100]',
-  },
-]
-
 export function KineticSecurityScene({
   chapters,
-  locale,
   onOpenDetail,
 }: KineticSecuritySceneProps) {
   const sectionRef = useRef<HTMLElement>(null)
@@ -36,7 +17,7 @@ export function KineticSecurityScene({
     typeof window !== 'undefined' &&
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
       ? 1
-      : 0.55
+      : 0
   )
 
   useEffect(() => {
@@ -74,17 +55,19 @@ export function KineticSecurityScene({
       id="security-beat"
       ref={sectionRef}
       className="kinetic-stage"
-      aria-labelledby="security-beat-heading"
+      aria-label="Scanner Scene"
     >
       <div className="kinetic-sticky">
-        {/* Bold flat crimson & midnight blue split graphic novel backdrop */}
         <div className="kinetic-backdrop" aria-hidden="true">
           <img
             src={`${import.meta.env.BASE_URL}art/kvkk-noir.webp`}
             alt=""
             className="kinetic-bg-img"
             style={{
-              transform: `scale(${(1.04 + scanProgress * 0.1).toFixed(3)})`,
+              transform: `scale(${(1.04 + scanProgress * 0.16).toFixed(3)}) translate3d(${(
+                (scanProgress - 0.5) *
+                -4
+              ).toFixed(2)}%, 0, 0)`,
             }}
           />
           <div className="kinetic-scrim" />
@@ -92,71 +75,78 @@ export function KineticSecurityScene({
 
         <div className="kinetic-inner">
           <div className="kinetic-header">
-            <div className="caption-strip caption-strip--paper">
-              <span className="caption-strip__kicker">
-                04 · {locale === 'tr' ? 'TARAYICI' : 'SCANNER'}
-              </span>
-              <h2 id="security-beat-heading" className="caption-strip__title">
-                {locale === 'tr'
-                  ? 'Sakla. Doğrula. Yakala.'
-                  : 'Mask. Verify. Catch.'}
-              </h2>
+            {/* Blank comic title box ready for user text */}
+            <div className="caption-strip caption-strip--paper caption-strip--slot">
+              {USER_COPY.scanner.kicker && (
+                <span className="caption-strip__kicker">{USER_COPY.scanner.kicker}</span>
+              )}
+              {USER_COPY.scanner.title && (
+                <h2 className="caption-strip__title">{USER_COPY.scanner.title}</h2>
+              )}
             </div>
 
             <div className="scan-readout" aria-live="off">
               <span className="scan-dot" aria-hidden="true" />
-              <span>SCANNER · {scanPct}%</span>
+              <span>{scanPct}%</span>
             </div>
           </div>
 
-          {/* Scroll-driven live redaction comic plate */}
+          {/* Extended scroll-driven left-to-right neon scanner plate */}
           <div className="redaction-plate">
             <div
               className="redaction-beam"
               style={{ left: `${scanPct}%` }}
               aria-hidden="true"
             />
-            {TELEMETRY_ROWS.map((row, idx) => {
-              const threshold = (idx + 1) * 0.27
-              const isMasked = scanProgress >= threshold
+            {USER_COPY.scanner.rows.map((row, idx) => {
+              const threshold = (idx + 1) * 0.28
+              const isSealed = scanProgress >= threshold
               return (
                 <div
-                  key={row.source}
-                  className={`redaction-row ${isMasked ? 'redaction-row--sealed' : ''}`}
+                  key={idx}
+                  className={`redaction-row redaction-row--slot ${
+                    isSealed ? 'redaction-row--sealed' : ''
+                  }`}
                 >
-                  <span className="redaction-row__tag">{row.source}</span>
-                  <code className="redaction-row__code">
-                    {isMasked ? row.masked : row.raw}
-                  </code>
+                  {row.tag && <span className="redaction-row__tag">{row.tag}</span>}
+                  {(row.before || row.after) && (
+                    <code className="redaction-row__code">
+                      {isSealed ? row.after : row.before}
+                    </code>
+                  )}
                 </div>
               )
             })}
           </div>
 
-          {/* Direct comic hotspot pills for the 3 security works */}
+          {/* 3 Blank clickable comic card slots */}
           <div className="kinetic-pills">
-            {chapters.map((ch) => (
-              <button
-                key={ch.id}
-                type="button"
-                id={`kinetic-btn-${ch.id}`}
-                className="kinetic-pill"
-                onClick={() => onOpenDetail(ch)}
-              >
-                <span className="kinetic-pill__thumb">
-                  <img
-                    src={`${import.meta.env.BASE_URL}${ch.image}`}
-                    alt={ch.imageAlt[locale]}
-                    decoding="async"
-                  />
-                </span>
-                <span className="kinetic-pill__body">
-                  <span className="kinetic-pill__name">{ch.title}</span>
-                  <span className="kinetic-pill__sub">{ch.subtitle[locale]}</span>
-                </span>
-                <ArrowUpRight size={16} aria-hidden="true" className="kinetic-pill__arrow" />
-              </button>
-            ))}
+            {chapters.map((ch, idx) => {
+              const slot = USER_COPY.scanner.cards[idx]
+              return (
+                <button
+                  key={ch.id}
+                  type="button"
+                  id={`kinetic-btn-${ch.id}`}
+                  aria-label={ch.title}
+                  className="kinetic-pill"
+                  onClick={() => onOpenDetail(ch)}
+                >
+                  <span className="kinetic-pill__thumb">
+                    <img
+                      src={`${import.meta.env.BASE_URL}${ch.image}`}
+                      alt=""
+                      decoding="async"
+                    />
+                  </span>
+                  <span className="kinetic-pill__body kinetic-pill__body--slot">
+                    {slot?.title && <span className="kinetic-pill__name">{slot.title}</span>}
+                    {slot?.sub && <span className="kinetic-pill__sub">{slot.sub}</span>}
+                  </span>
+                  <ArrowUpRight size={16} aria-hidden="true" className="kinetic-pill__arrow" />
+                </button>
+              )
+            })}
           </div>
         </div>
       </div>

@@ -1,145 +1,128 @@
 import { useEffect, useRef, useState } from 'react'
-import { type Locale, type StoryPanelChapter } from '../data/storyContent'
+import { type StoryPanelChapter } from '../data/storyContent'
+import { USER_COPY } from '../data/userCopy'
 
 interface ArtifactAltarProps {
-  chapters: StoryPanelChapter[] // minisoc, kvkk, cnc, semaphore
-  locale: Locale
+  chapters: StoryPanelChapter[]
   onSelectChapter: (chapter: StoryPanelChapter) => void
 }
 
-const ARTIFACT_VISUALS: Record<
+const PILL_STYLES: Record<
   string,
-  { accent: string; secondary: string; code: string; role: Record<Locale, string> }
+  { topHex: string; bottomHex: string; glowHex: string; tilt: number }
 > = {
-  minisoc: {
-    accent: '#39ff88',
-    secondary: '#0f2347',
-    code: '01 · SIGNAL',
-    role: { tr: 'Olay Radarı', en: 'Threat Radar' },
-  },
   kvkk: {
-    accent: '#94262e',
-    secondary: '#eceff4',
-    code: '02 · SEAL',
-    role: { tr: 'Zero-PII API', en: 'Zero-PII API' },
+    topHex: '#b91c1c', // Matrix Red Pill
+    bottomHex: '#7f1d1d',
+    glowHex: '#ef4444',
+    tilt: -24,
   },
   cnc: {
-    accent: '#2563eb',
-    secondary: '#0f2347',
-    code: '03 · CUSTODY',
-    role: { tr: 'Dinamik QR', en: 'Dynamic QR' },
+    topHex: '#2563eb', // Matrix Blue Pill
+    bottomHex: '#1e3a8a',
+    glowHex: '#60a5fa',
+    tilt: 22,
+  },
+  minisoc: {
+    topHex: '#22c55e', // Signal Neon Pill
+    bottomHex: '#14532d',
+    glowHex: '#39ff88',
+    tilt: -18,
   },
   semaphore: {
-    accent: '#60a5fa',
-    secondary: '#091326',
-    code: '04 · DUAL',
-    role: { tr: 'Web + Chrome MV3', en: 'Web + Chrome MV3' },
+    topHex: '#0f2347', // Midnight Navy Pill
+    bottomHex: '#38bdf8',
+    glowHex: '#38bdf8',
+    tilt: 20,
   },
 }
 
-function ArtifactIllustration({ id, accent }: { id: string; accent: string }) {
-  if (id === 'minisoc') {
-    return (
-      <svg viewBox="0 0 140 220" className="artifact-svg" aria-hidden="true">
-        <rect x="46" y="14" width="48" height="22" rx="3" fill="#080a10" stroke="#080a10" strokeWidth="4" />
-        <rect x="52" y="18" width="36" height="10" fill={accent} />
-        <path
-          d="M42 40 L98 40 L114 74 L114 198 C114 206 106 212 96 212 L44 212 C34 212 26 206 26 198 L26 74 Z"
-          fill="#0f2347"
-          stroke="#080a10"
-          strokeWidth="5"
-        />
-        <rect x="34" y="84" width="72" height="92" fill="#080a10" stroke="#eceff4" strokeWidth="2.5" />
-        <circle cx="70" cy="130" r="30" fill="none" stroke={accent} strokeWidth="2.5" strokeDasharray="4 3" />
-        <circle cx="70" cy="130" r="16" fill="none" stroke={accent} strokeWidth="1.8" opacity="0.7" />
-        <line x1="70" y1="130" x2="94" y2="108" stroke={accent} strokeWidth="3.5" />
-        <circle cx="84" cy="116" r="4.5" fill="#eceff4" />
-        <circle cx="56" cy="144" r="3.5" fill={accent} />
-        <path d="M36 56 L58 56 M88 192 L106 192 M36 196 L64 196" stroke="#eceff4" strokeWidth="2.5" />
-      </svg>
-    )
-  }
-
-  if (id === 'kvkk') {
-    return (
-      <svg viewBox="0 0 140 220" className="artifact-svg" aria-hidden="true">
-        <rect x="48" y="16" width="44" height="20" rx="3" fill="#080a10" />
-        <rect x="56" y="20" width="28" height="8" fill="#eceff4" />
-        <path
-          d="M36 42 L104 42 L114 68 L114 202 C114 208 108 212 100 212 L40 212 C32 212 26 208 26 202 L26 68 Z"
-          fill={accent}
-          stroke="#080a10"
-          strokeWidth="5"
-        />
-        <rect x="36" y="74" width="68" height="106" fill="#eceff4" stroke="#080a10" strokeWidth="3.5" />
-        <rect x="44" y="86" width="52" height="10" fill="#080a10" />
-        <rect x="44" y="103" width="38" height="10" fill="#080a10" />
-        <rect x="44" y="120" width="52" height="10" fill={accent} />
-        <rect x="44" y="137" width="44" height="10" fill="#080a10" />
-        <circle cx="88" cy="166" r="15" fill="#080a10" stroke="#eceff4" strokeWidth="2.5" />
-        <circle cx="88" cy="166" r="6" fill="#39ff88" />
-      </svg>
-    )
-  }
-
-  if (id === 'cnc') {
-    return (
-      <svg viewBox="0 0 140 220" className="artifact-svg" aria-hidden="true">
-        <rect x="44" y="14" width="52" height="24" rx="2" fill="#080a10" />
-        <line x1="54" y1="14" x2="54" y2="38" stroke="#eceff4" strokeWidth="2" />
-        <line x1="86" y1="14" x2="86" y2="38" stroke="#eceff4" strokeWidth="2" />
-        <path
-          d="M34 42 L106 42 L114 66 L114 202 C114 208 108 212 100 212 L40 212 C32 212 26 208 26 202 L26 66 Z"
-          fill={accent}
-          stroke="#080a10"
-          strokeWidth="5"
-        />
-        <rect x="28" y="80" width="84" height="86" fill="#091326" stroke="#080a10" strokeWidth="4" />
-        <rect x="42" y="92" width="20" height="20" fill="#eceff4" />
-        <rect x="47" y="97" width="10" height="10" fill="#080a10" />
-        <rect x="78" y="92" width="20" height="20" fill="#eceff4" />
-        <rect x="83" y="97" width="10" height="10" fill="#080a10" />
-        <rect x="42" y="132" width="20" height="20" fill="#eceff4" />
-        <rect x="47" y="137" width="10" height="10" fill="#080a10" />
-        <rect x="72" y="124" width="10" height="10" fill="#39ff88" />
-        <rect x="86" y="138" width="12" height="14" fill="#eceff4" />
-        <rect x="66" y="142" width="12" height="10" fill="#eceff4" />
-        <path d="M36 184 L104 184 M36 195 L104 195" stroke="#080a10" strokeWidth="3.5" />
-      </svg>
-    )
-  }
-
+function MatrixPillIllustration({
+  topHex,
+  bottomHex,
+  glowHex,
+  tilt,
+}: {
+  topHex: string
+  bottomHex: string
+  glowHex: string
+  tilt: number
+}) {
   return (
-    <svg viewBox="0 0 140 220" className="artifact-svg" aria-hidden="true">
-      <rect x="48" y="14" width="44" height="22" rx="4" fill="#080a10" />
-      <rect x="56" y="19" width="28" height="8" fill={accent} />
-      <path
-        d="M36 42 L104 42 L114 70 L114 202 C114 208 108 212 100 212 L40 212 C32 212 26 208 26 202 L26 70 Z"
-        fill="#0f2347"
-        stroke="#080a10"
-        strokeWidth="5"
-      />
-      <rect x="38" y="68" width="64" height="58" fill="#1d4ed8" stroke="#080a10" strokeWidth="3.5" />
-      <line x1="70" y1="68" x2="70" y2="126" stroke="#080a10" strokeWidth="3" />
-      <line x1="38" y1="97" x2="102" y2="97" stroke="#080a10" strokeWidth="3" />
-      <rect x="38" y="140" width="64" height="46" rx="4" fill="#eceff4" stroke="#080a10" strokeWidth="3.5" />
-      <circle cx="56" cy="163" r="10" fill="#080a10" />
-      <circle cx="56" cy="163" r="4" fill="#39ff88" />
-      <circle cx="84" cy="163" r="10" fill="#080a10" />
-      <circle cx="84" cy="163" r="4" fill={accent} />
+    <svg viewBox="0 0 180 220" className="pill-svg" aria-hidden="true">
+      <g transform={`rotate(${tilt} 90 108)`}>
+        {/* Hard comic drop shadow */}
+        <rect x="64" y="34" width="64" height="156" rx="32" fill="#080a10" />
+
+        {/* Capsule body clipped into top & bottom Matrix halves */}
+        <rect
+          x="56"
+          y="26"
+          width="64"
+          height="156"
+          rx="32"
+          fill={topHex}
+          stroke="#080a10"
+          strokeWidth="5"
+        />
+        {/* Lower half of pill */}
+        <path
+          d="M56 104 L120 104 L120 150 C120 167.7 105.7 182 88 182 C70.3 182 56 167.7 56 150 Z"
+          fill={bottomHex}
+          stroke="#080a10"
+          strokeWidth="5"
+        />
+        {/* Center seam line */}
+        <line x1="56" y1="104" x2="120" y2="104" stroke="#080a10" strokeWidth="5" />
+
+        {/* Glossy manga highlight streaks */}
+        <path
+          d="M72 48 C68 58 68 82 70 94"
+          fill="none"
+          stroke="#eceff4"
+          strokeWidth="6"
+          strokeLinecap="round"
+          opacity="0.92"
+        />
+        <circle cx="71" cy="116" r="3.5" fill="#eceff4" opacity="0.85" />
+        <path
+          d="M72 128 C72 140 73 154 78 164"
+          fill="none"
+          stroke="#eceff4"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          opacity="0.55"
+        />
+
+        {/* Ink crosshatching shadow on right edge */}
+        <path
+          d="M106 46 L114 46 M108 58 L116 58 M108 70 L116 70 M108 82 L116 82 M106 126 L116 126 M106 138 L116 138 M104 150 L114 150"
+          stroke="#080a10"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+
+        {/* Tiny Matrix energy spark */}
+        <circle cx="132" cy="48" r="5" fill={glowHex} stroke="#080a10" strokeWidth="2" />
+      </g>
     </svg>
   )
 }
 
 export function ArtifactAltar({
   chapters,
-  locale,
   onSelectChapter,
 }: ArtifactAltarProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const sectionRef = useRef<HTMLElement>(null)
   const pointerXRef = useRef(0.5)
+
+  // Order pills starting with Red Pill & Blue Pill (Matrix reference)
+  const orderedIds = ['kvkk', 'cnc', 'minisoc', 'semaphore']
+  const orderedChapters = orderedIds
+    .map((id) => chapters.find((c) => c.id === id))
+    .filter((c): c is StoryPanelChapter => Boolean(c))
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -149,7 +132,7 @@ export function ArtifactAltar({
     if (!ctx) return
 
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    const lineCount = 150
+    const lineCount = 140
 
     const draw = (time: number) => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -165,13 +148,13 @@ export function ArtifactAltar({
       ctx.save()
       ctx.scale(dpr, dpr)
 
-      // Cool crisp manga white paper base
+      // Cool crisp manga white background with subtle vertical ink engraving
       ctx.fillStyle = '#eceff4'
       ctx.fillRect(0, 0, w, h)
 
       const colW = w / lineCount
       const focusX = pointerXRef.current * w
-      const activeVisual = hoveredId ? ARTIFACT_VISUALS[hoveredId] : null
+      const activePill = hoveredId ? PILL_STYLES[hoveredId] : null
 
       for (let i = 0; i < lineCount; i++) {
         const x = i * colW
@@ -179,15 +162,15 @@ export function ArtifactAltar({
         const proximity = Math.max(0, 1 - dist / (w * 0.24))
         const wave = prefersReduced
           ? Math.sin(i * 0.45) * 14
-          : Math.sin(i * 0.42 + time * 0.0018) * 16 + proximity * 24
+          : Math.sin(i * 0.42 + time * 0.0016) * 16 + proximity * 24
 
         const topGap = Math.max(0, 26 + wave)
         const bottomEdge = h * 0.78
-        const strokeW = Math.max(1.1, colW * (0.28 + proximity * 0.34))
+        const strokeW = Math.max(1.1, colW * (0.26 + proximity * 0.32))
 
         ctx.fillStyle =
-          activeVisual && proximity > 0.55 && i % 4 === 0
-            ? activeVisual.accent
+          activePill && proximity > 0.55 && i % 4 === 0
+            ? activePill.glowHex
             : '#080a10'
         ctx.fillRect(x, topGap, strokeW, Math.max(0, bottomEdge - topGap))
       }
@@ -234,23 +217,27 @@ export function ArtifactAltar({
       id="altar"
       ref={sectionRef}
       className="altar-scene"
-      aria-labelledby="altar-heading"
+      aria-label="Matrix Pills Choice"
     >
       <canvas ref={canvasRef} className="altar-canvas" aria-hidden="true" />
 
       <div className="altar-overlay">
         <div className="altar-top">
-          <div className="caption-strip caption-strip--paper">
-            <span className="caption-strip__kicker">03 · {locale === 'tr' ? 'SEÇİM MASASI' : 'THE ALTAR'}</span>
-            <h2 id="altar-heading" className="caption-strip__title">
-              {locale === 'tr' ? 'Dört eser. Birini seç.' : 'Four artifacts. Pick one.'}
-            </h2>
+          {/* Blank comic caption box ready for user's own text */}
+          <div className="caption-strip caption-strip--paper caption-strip--slot">
+            {USER_COPY.pills.kicker && (
+              <span className="caption-strip__kicker">{USER_COPY.pills.kicker}</span>
+            )}
+            {USER_COPY.pills.title && (
+              <h2 className="caption-strip__title">{USER_COPY.pills.title}</h2>
+            )}
           </div>
         </div>
 
         <div className="altar-grid" role="list">
-          {chapters.map((chapter) => {
-            const visual = ARTIFACT_VISUALS[chapter.id] ?? ARTIFACT_VISUALS.minisoc
+          {orderedChapters.map((chapter, idx) => {
+            const style = PILL_STYLES[chapter.id] ?? PILL_STYLES.kvkk
+            const slot = USER_COPY.pills.items[idx]
             const isHovered = hoveredId === chapter.id
             return (
               <button
@@ -258,8 +245,9 @@ export function ArtifactAltar({
                 type="button"
                 id={`altar-btn-${chapter.id}`}
                 role="listitem"
+                aria-label={chapter.title}
                 className={`artifact-card ${isHovered ? 'artifact-card--active' : ''}`}
-                style={{ '--artifact-accent': visual.accent } as React.CSSProperties}
+                style={{ '--artifact-accent': style.glowHex } as React.CSSProperties}
                 onMouseEnter={() => setHoveredId(chapter.id)}
                 onMouseLeave={() => setHoveredId(null)}
                 onFocus={() => setHoveredId(chapter.id)}
@@ -268,15 +256,18 @@ export function ArtifactAltar({
               >
                 <span className="artifact-card__aura" aria-hidden="true" />
                 <div className="artifact-card__figure">
-                  <ArtifactIllustration id={chapter.id} accent={visual.accent} />
-                  <span className="artifact-orb" aria-hidden="true">
-                    {locale === 'tr' ? 'AÇ' : 'OPEN'}
-                  </span>
+                  <MatrixPillIllustration
+                    topHex={style.topHex}
+                    bottomHex={style.bottomHex}
+                    glowHex={style.glowHex}
+                    tilt={style.tilt}
+                  />
                 </div>
-                <div className="artifact-card__plate">
-                  <span className="artifact-card__code">{visual.code}</span>
-                  <strong className="artifact-card__name">{chapter.title}</strong>
-                  <span className="artifact-card__role">{visual.role[locale]}</span>
+                {/* Blank comic plate ready for user's own pill label */}
+                <div className="artifact-card__plate artifact-card__plate--slot">
+                  {slot?.code && <span className="artifact-card__code">{slot.code}</span>}
+                  {slot?.title && <strong className="artifact-card__name">{slot.title}</strong>}
+                  {slot?.role && <span className="artifact-card__role">{slot.role}</span>}
                 </div>
               </button>
             )

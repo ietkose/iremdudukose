@@ -493,11 +493,15 @@ body {
 }
 
 .stage-pin--cover {
-  height: 145svh;
+  height: 230svh;
 }
 
 .stage-pin--corridor {
-  height: 205svh;
+  height: 300svh;
+}
+
+.stage-pin--atmosphere {
+  height: 210svh;
 }
 
 .stage-sticky {
@@ -950,7 +954,7 @@ body {
    ============================================================ */
 .kinetic-stage {
   position: relative;
-  height: 165svh;
+  height: 340svh;
   background: var(--deep-blue);
 }
 
@@ -1180,7 +1184,7 @@ body {
 
 .eyes-strip-frame {
   width: 100%;
-  height: clamp(150px, 25vh, 240px);
+  height: clamp(290px, 46vh, 450px);
   border-top: 6px solid var(--ink);
   border-bottom: 6px solid var(--ink);
   overflow: hidden;
@@ -1191,13 +1195,13 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 46%;
+  object-position: center 50%;
   will-change: transform;
 }
 
 .eyes-beat__caption {
   display: inline-block;
-  margin: 18px auto 0;
+  margin: 22px auto 0;
   padding: 6px 16px;
   background: var(--ink);
   color: var(--paper);
@@ -1207,6 +1211,48 @@ body {
   letter-spacing: 0.16em;
   border: 2px solid var(--ink);
   box-shadow: 4px 4px 0 var(--crimson);
+}
+
+/* Structural sizing for blank comic text boxes left ready for user's own copy */
+.caption-strip--slot {
+  min-width: min(320px, 78vw);
+  min-height: 76px;
+}
+
+.artifact-card__plate--slot {
+  min-height: 62px;
+}
+
+.redaction-row--slot {
+  min-height: 52px;
+}
+
+.kinetic-pill__body--slot {
+  min-height: 44px;
+}
+
+.eyes-beat__caption--slot {
+  min-width: min(300px, 74vw);
+  min-height: 36px;
+}
+
+.backcover-title-slot {
+  min-height: 92px;
+  margin-bottom: 24px;
+  border: 2.5px dashed rgba(8, 10, 16, 0.25);
+  background: rgba(8, 10, 16, 0.03);
+}
+
+.pill-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 220ms ease, filter 220ms ease;
+}
+
+.artifact-card--active .pill-svg {
+  transform: scale(1.09) rotate(-4deg);
+  filter: drop-shadow(0 0 18px var(--artifact-accent));
 }
 
 /* ============================================================
