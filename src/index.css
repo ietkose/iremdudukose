@@ -1258,9 +1258,17 @@ body {
 /* ============================================================
    SCENE 06 — INTERACTIVE ROOFTOP (Spotlight, Rain & Lightning)
    ============================================================ */
-.rooftop-interactive {
+.rooftop-pin {
   position: relative;
-  min-height: 100svh;
+  height: 195svh;
+  width: 100%;
+  background: var(--ink);
+}
+
+.rooftop-interactive {
+  position: sticky;
+  top: 0;
+  height: 100svh;
   width: 100%;
   overflow: hidden;
   background: var(--ink);

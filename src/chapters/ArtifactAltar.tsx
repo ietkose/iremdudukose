@@ -30,9 +30,9 @@ const PILL_STYLES: Record<
     tilt: -18,
   },
   semaphore: {
-    topHex: '#0f2347', // Midnight Navy Pill
-    bottomHex: '#38bdf8',
-    glowHex: '#38bdf8',
+    topHex: '#9333ea', // Matrix Purple Pill
+    bottomHex: '#581c87',
+    glowHex: '#c084fc',
     tilt: 20,
   },
 }

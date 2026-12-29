@@ -36,7 +36,7 @@ export function RooftopInteractiveScene({
   motionPaused,
   onOpenDetail,
 }: RooftopInteractiveSceneProps) {
-  const sectionRef = useRef<HTMLElement>(null)
+  const sectionRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const spotlightRef = useRef<HTMLDivElement>(null)
   const [flashLevel, setFlashLevel] = useState(0)
@@ -183,94 +183,98 @@ export function RooftopInteractiveScene({
   return (
     <section
       id="semaphore"
-      ref={sectionRef}
-      className={`rooftop-interactive ${lightsOn ? 'rooftop-interactive--lit' : ''} ${
-        flashLevel ? 'rooftop-interactive--flash' : ''
-      }`}
+      className="rooftop-pin"
       aria-label="Interactive Midnight Rooftop Scene"
-      onClick={handleStageClick}
     >
-      {/* Full-bleed static dramatic rooftop art (no repetitive scroll zoom!) */}
-      <div className="rooftop-art" aria-hidden="true">
-        <img
-          src={`${import.meta.env.BASE_URL}art/v4-atmosphere.webp`}
-          alt=""
-          decoding="async"
-        />
-      </div>
-
-      {/* Interactive pointer-tracking noir spotlight darkness veil */}
       <div
-        ref={spotlightRef}
-        className="rooftop-spotlight"
-        aria-hidden="true"
-      />
-
-      {/* Live diagonal rain + click sonar pulse canvas */}
-      <canvas ref={canvasRef} className="rooftop-canvas" aria-hidden="true" />
-
-      <div className="scene-hud scene-hud--semaphore">
-        <div className="semaphore-top">
-          <div className="caption-strip caption-strip--paper caption-strip--slot">
-            {USER_COPY.atmosphere.kicker && (
-              <span className="caption-strip__kicker">{USER_COPY.atmosphere.kicker}</span>
-            )}
-            {USER_COPY.atmosphere.title && (
-              <h2 className="semaphore-title">{USER_COPY.atmosphere.title}</h2>
-            )}
-            {USER_COPY.atmosphere.line && (
-              <p className="caption-strip__line">{USER_COPY.atmosphere.line}</p>
-            )}
-          </div>
-
-          <button
-            type="button"
-            id="rooftop-flash-btn"
-            className={`rooftop-toggle ${lightsOn ? 'rooftop-toggle--active' : ''}`}
-            onClick={() => {
-              setLightsOn((v) => !v)
-              triggerPulse()
-            }}
-            aria-pressed={lightsOn}
-            aria-label="Toggle rooftop floodlight and lightning pulse"
-          >
-            <Zap size={16} aria-hidden="true" />
-          </button>
+        ref={sectionRef}
+        className={`rooftop-interactive ${lightsOn ? 'rooftop-interactive--lit' : ''} ${
+          flashLevel ? 'rooftop-interactive--flash' : ''
+        }`}
+        onClick={handleStageClick}
+      >
+        {/* Full-bleed static dramatic rooftop art (no repetitive scroll zoom!) */}
+        <div className="rooftop-art" aria-hidden="true">
+          <img
+            src={`${import.meta.env.BASE_URL}art/v4-atmosphere.webp`}
+            alt=""
+            decoding="async"
+          />
         </div>
 
-        <div className="semaphore-actions">
-          <a
-            href={SITE_LINKS.drunkenLive}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="orb-cue orb-cue--cobalt"
-            aria-label="Open live web app"
-          >
-            {USER_COPY.atmosphere.orbLabel && <span>{USER_COPY.atmosphere.orbLabel}</span>}
-            <ArrowUpRight size={22} aria-hidden="true" />
-          </a>
+        {/* Interactive pointer-tracking noir spotlight darkness veil */}
+        <div
+          ref={spotlightRef}
+          className="rooftop-spotlight"
+          aria-hidden="true"
+        />
 
-          <div className="semaphore-btn-stack">
+        {/* Live diagonal rain + click sonar pulse canvas */}
+        <canvas ref={canvasRef} className="rooftop-canvas" aria-hidden="true" />
+
+        <div className="scene-hud scene-hud--semaphore">
+          <div className="semaphore-top">
+            <div className="caption-strip caption-strip--paper caption-strip--slot">
+              {USER_COPY.atmosphere.kicker && (
+                <span className="caption-strip__kicker">{USER_COPY.atmosphere.kicker}</span>
+              )}
+              {USER_COPY.atmosphere.title && (
+                <h2 className="semaphore-title">{USER_COPY.atmosphere.title}</h2>
+              )}
+              {USER_COPY.atmosphere.line && (
+                <p className="caption-strip__line">{USER_COPY.atmosphere.line}</p>
+              )}
+            </div>
+
             <button
               type="button"
-              id="detail-btn-semaphore"
-              className="btn-comic btn-comic--primary"
-              aria-label="Open details"
-              onClick={() => onOpenDetail(chapter)}
+              id="rooftop-flash-btn"
+              className={`rooftop-toggle ${lightsOn ? 'rooftop-toggle--active' : ''}`}
+              onClick={() => {
+                setLightsOn((v) => !v)
+                triggerPulse()
+              }}
+              aria-pressed={lightsOn}
+              aria-label="Toggle rooftop floodlight and lightning pulse"
             >
-              <BookOpen size={16} aria-hidden="true" />
+              <Zap size={16} aria-hidden="true" />
             </button>
+          </div>
 
+          <div className="semaphore-actions">
             <a
-              href={SITE_LINKS.drunkenRepo}
+              href={SITE_LINKS.drunkenLive}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-comic btn-comic--secondary"
-              aria-label="Open GitHub repository"
+              className="orb-cue orb-cue--cobalt"
+              aria-label="Open live web app"
             >
-              <GithubIcon size={16} />
-              <ArrowUpRight size={15} aria-hidden="true" />
+              {USER_COPY.atmosphere.orbLabel && <span>{USER_COPY.atmosphere.orbLabel}</span>}
+              <ArrowUpRight size={22} aria-hidden="true" />
             </a>
+
+            <div className="semaphore-btn-stack">
+              <button
+                type="button"
+                id="detail-btn-semaphore"
+                className="btn-comic btn-comic--primary"
+                aria-label="Open details"
+                onClick={() => onOpenDetail(chapter)}
+              >
+                <BookOpen size={16} aria-hidden="true" />
+              </button>
+
+              <a
+                href={SITE_LINKS.drunkenRepo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-comic btn-comic--secondary"
+                aria-label="Open GitHub repository"
+              >
+                <GithubIcon size={16} />
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
