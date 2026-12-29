@@ -1256,23 +1256,69 @@ body {
 }
 
 /* ============================================================
-   SCENE 06 — SPLASH CLIMAX: DRUNKEN SEMAPHORE
+   SCENE 06 — INTERACTIVE ROOFTOP (Spotlight, Rain & Lightning)
    ============================================================ */
-.full-splash--semaphore {
+.rooftop-interactive {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
   background: var(--ink);
+  cursor: crosshair;
+  border-bottom: 4px solid var(--ink);
 }
 
-.semaphore-stage {
-  position: relative;
-  min-height: 94svh;
-  display: flex;
-  align-items: stretch;
-  overflow: hidden;
+.rooftop-art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.rooftop-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.08) brightness(0.92);
+  transition: filter 200ms ease;
+}
+
+.rooftop-interactive--flash .rooftop-art img {
+  filter: contrast(1.22) brightness(1.32);
+}
+
+/* Pointer-following noir spotlight cutting through the midnight gloom */
+.rooftop-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  --spot-x: 52%;
+  --spot-y: 44%;
+  background: radial-gradient(
+    circle 340px at var(--spot-x) var(--spot-y),
+    rgba(37, 99, 235, 0.06) 0%,
+    rgba(9, 19, 38, 0.42) 48%,
+    rgba(8, 10, 16, 0.86) 100%
+  );
+  transition: opacity 280ms ease;
+}
+
+.rooftop-interactive--lit .rooftop-spotlight {
+  opacity: 0.22;
+}
+
+.rooftop-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
 }
 
 .scene-hud--semaphore {
   width: 100%;
-  min-height: 94svh;
+  min-height: 100svh;
   justify-content: space-between;
 }
 
@@ -1282,6 +1328,28 @@ body {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
+}
+
+.rooftop-toggle {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--neon);
+  border: 2.5px solid var(--neon);
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.rooftop-toggle:hover,
+.rooftop-toggle:focus-visible,
+.rooftop-toggle--active {
+  background: var(--neon);
+  color: var(--ink);
+  transform: scale(1.06);
+  outline: none;
 }
 
 .semaphore-title {
@@ -1308,85 +1376,383 @@ body {
 }
 
 /* ============================================================
-   SCENE 07 — BACK COVER / EPILOGUE
+   SCENE 07 — GRAPHIC-NOVEL BACK COVER
    ============================================================ */
 .backcover-section {
-  min-height: 82svh;
+  min-height: 92svh;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  padding: 88px clamp(16px, 4vw, 48px) 36px;
+  padding: clamp(64px, 7vw, 96px) clamp(16px, 4vw, 48px);
   background:
-    radial-gradient(circle at 50% 35%, rgba(37, 99, 235, 0.24), transparent 52%),
-    radial-gradient(circle at 18% 80%, rgba(148, 38, 46, 0.22), transparent 55%),
+    radial-gradient(circle at 22% 24%, rgba(37, 99, 235, 0.28), transparent 46%),
+    radial-gradient(circle at 82% 76%, rgba(148, 38, 46, 0.26), transparent 50%),
+    repeating-radial-gradient(
+      circle at 0 0,
+      rgba(236, 239, 244, 0.05) 0,
+      rgba(236, 239, 244, 0.05) 1.5px,
+      transparent 1.5px,
+      transparent 12px
+    ),
     var(--deep-blue);
 }
 
-.backcover-card {
+.backcover-sheet {
+  position: relative;
   width: 100%;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: clamp(28px, 5vw, 52px);
+  max-width: 1120px;
+  padding: clamp(24px, 4vw, 44px);
   background: var(--paper);
   color: var(--ink);
   border: 4px solid var(--ink);
-  box-shadow: 12px 12px 0 var(--amber);
+  box-shadow: 14px 14px 0 var(--ink);
 }
 
-.backcover-head {
+/* Comic Print Crop Marks */
+.crop-mark {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.crop-mark--tl {
+  top: -12px;
+  left: -12px;
+  border-top: 3px solid var(--neon);
+  border-left: 3px solid var(--neon);
+}
+
+.crop-mark--tr {
+  top: -12px;
+  right: -12px;
+  border-top: 3px solid var(--neon);
+  border-right: 3px solid var(--neon);
+}
+
+.crop-mark--bl {
+  bottom: -12px;
+  left: -12px;
+  border-bottom: 3px solid var(--neon);
+  border-left: 3px solid var(--neon);
+}
+
+.crop-mark--br {
+  bottom: -12px;
+  right: -12px;
+  border-bottom: 3px solid var(--neon);
+  border-right: 3px solid var(--neon);
+}
+
+.backcover-topbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 18px;
+  gap: 12px;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 3px solid var(--ink);
 }
 
-.backcover-page {
+.backcover-topbar__left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.backcover-stamp {
+  padding: 4px 10px;
+  background: var(--crimson);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  border: 2px solid var(--ink);
+  transform: rotate(-3deg);
+}
+
+.replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--ink);
+  color: var(--paper);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--crimson);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--cobalt);
+  text-decoration: none;
+  transition: transform 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.replay-btn:hover,
+.replay-btn:focus-visible {
+  background: var(--neon);
+  color: var(--ink);
+  transform: translate(-2px, -2px);
+  outline: none;
+}
+
+.backcover-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(22px, 3.5vw, 40px);
+  align-items: start;
 }
 
 .backcover-title {
-  margin: 0 0 14px;
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5.5vw, 4.1rem);
+  font-size: clamp(2.1rem, 4.5vw, 3.4rem);
   font-weight: 700;
-  line-height: 0.98;
+  line-height: 1;
   text-transform: uppercase;
 }
 
-.backcover-body {
-  margin: 0 0 26px;
-  font-size: 1rem;
-  line-height: 1.62;
-  color: #242129;
-}
-
-.backcover-actions {
-  display: flex;
-  flex-wrap: wrap;
+.contact-stack {
+  display: grid;
   gap: 12px;
-  margin-bottom: 24px;
 }
 
-.backcover-archive {
-  padding-top: 16px;
-  border-top: 2px dashed rgba(14, 13, 18, 0.28);
+.contact-tile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 15px;
+  background: #ffffff;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  text-decoration: none;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.contact-tile--primary {
+  padding: 0;
+  background: var(--deep-blue);
+  color: var(--paper);
+  box-shadow: 5px 5px 0 var(--cobalt);
+}
+
+.contact-tile__main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 14px;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.contact-tile__copy {
+  width: 52px;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  background: var(--cobalt);
+  color: var(--paper);
+  border: none;
+  border-left: 3px solid var(--ink);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.contact-tile__copy:hover,
+.contact-tile__copy:focus-visible {
+  background: var(--neon);
+  color: var(--ink);
+  outline: none;
+}
+
+a.contact-tile:hover,
+a.contact-tile:focus-visible {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--cobalt);
+  background: var(--paper-deep);
+  outline: none;
+}
+
+.contact-tile__icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--neon);
+  border: 2px solid var(--ink);
+}
+
+.contact-tile--primary .contact-tile__icon {
+  background: var(--cobalt);
+  color: var(--paper);
+  border-color: var(--paper);
+}
+
+.contact-tile__meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contact-tile__label {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: #36323d;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  opacity: 0.72;
 }
 
-.backcover-archive a {
-  color: var(--crimson);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.contact-tile__value {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.contact-tile__arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Right column: 2x2 clickable filmstrip + vinyl mood badge + comic barcode */
+.backcover-right {
+  display: grid;
+  gap: 16px;
+}
+
+.reel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.reel-thumb {
+  position: relative;
+  display: block;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  background: var(--ink);
+  overflow: hidden;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.reel-thumb:hover,
+.reel-thumb:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--cobalt);
+  outline: none;
+}
+
+.reel-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.reel-thumb__num {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 6px;
+  background: var(--ink);
+  color: var(--neon);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  border: 1.5px solid var(--paper);
+}
+
+.vinyl-ticket {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--crimson);
+}
+
+.vinyl-ticket__disc {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--deep-blue);
+  color: var(--neon);
+  border: 2px solid var(--neon);
+}
+
+.vinyl-ticket__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.vinyl-ticket__side {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--amber-bright);
+}
+
+.vinyl-ticket__text strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.comic-barcode {
+  padding: 12px 14px 10px;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comic-barcode__bars {
+  height: 38px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+.bar-dark {
+  background: var(--ink);
+}
+
+.bar-gap {
+  background: transparent;
+}
+
+.comic-barcode__meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .backcover-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .site-footer {

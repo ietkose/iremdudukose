@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowDown, ArrowUpRight, BookOpen, Mail } from 'lucide-react'
+import { ArrowDown, BookOpen } from 'lucide-react'
 import {
-  SITE_LINKS,
   STORY_CHAPTERS,
   type StoryPanelChapter,
 } from './data/storyContent'
@@ -15,24 +14,10 @@ import { ProjectPanelModal } from './components/ProjectPanelModal'
 import { IndexDrawer } from './components/IndexDrawer'
 import { ArtifactAltar } from './chapters/ArtifactAltar'
 import { KineticSecurityScene } from './chapters/KineticSecurityScene'
+import { RooftopInteractiveScene } from './chapters/RooftopInteractiveScene'
+import { BackCoverScene } from './chapters/BackCoverScene'
 
 gsap.registerPlugin(ScrollTrigger)
-
-function GithubIcon({ size = 16 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.95c.85 0 1.7.12 2.5.35 1.9-1.33 2.74-1.05 2.74-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z" />
-    </svg>
-  )
-}
-
-function LinkedinIcon({ size = 16 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14Zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75ZM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68Zm1.39 9.94v-8.37H5.5v8.37h2.77Z" />
-    </svg>
-  )
-}
 
 const TOTAL_SCENES = 8 // 00..07
 
@@ -44,13 +29,11 @@ export default function App() {
   const [coverProgress, setCoverProgress] = useState(0)
   const [corridorProgress, setCorridorProgress] = useState(0)
   const [eyeProgress, setEyeProgress] = useState(0.5)
-  const [atmoProgress, setAtmoProgress] = useState(0)
 
   const progressFillRef = useRef<HTMLDivElement>(null)
   const coverRef = useRef<HTMLElement>(null)
   const corridorRef = useRef<HTMLElement>(null)
   const eyesRef = useRef<HTMLElement>(null)
-  const atmoRef = useRef<HTMLElement>(null)
 
   const siberayChapter = STORY_CHAPTERS[0]
   const altarChapters = STORY_CHAPTERS.slice(1)
@@ -81,7 +64,6 @@ export default function App() {
         setCoverProgress(0)
         setCorridorProgress(0.4)
         setEyeProgress(0.5)
-        setAtmoProgress(0.35)
         return
       }
 
@@ -101,12 +83,6 @@ export default function App() {
         const r = eyesRef.current.getBoundingClientRect()
         const raw = (vh - r.top) / (vh + r.height)
         setEyeProgress(Math.max(0, Math.min(1, raw)))
-      }
-
-      if (atmoRef.current) {
-        const r = atmoRef.current.getBoundingClientRect()
-        const span = Math.max(1, r.height - vh)
-        setAtmoProgress(Math.max(0, Math.min(1, -r.top / span)))
       }
     }
 
@@ -153,11 +129,6 @@ export default function App() {
   ).toFixed(2)}%, 0)`
 
   const eyeScale = (1.02 + Math.sin(eyeProgress * Math.PI) * 0.09).toFixed(3)
-
-  const atmoTransform = `scale(${(1.04 + atmoProgress * 0.22).toFixed(3)}) translate3d(${(
-    (atmoProgress - 0.5) *
-    -5
-  ).toFixed(2)}%, ${(atmoProgress * -3).toFixed(2)}%, 0)`
 
   return (
     <>
@@ -385,82 +356,13 @@ export default function App() {
         </section>
 
         {/* ============================================================
-            SCENE 06 — DRAMATIC MIDNIGHT ROOFTOP ATMOSPHERE (210svh)
+            SCENE 06 — INTERACTIVE ROOFTOP (Spotlight, Rain & Lightning)
             ============================================================ */}
-        <section
-          id="semaphore"
-          ref={atmoRef}
-          className="stage-pin stage-pin--atmosphere"
-          aria-label="Atmosphere Scene"
-        >
-          <div className="stage-sticky">
-            <div className="full-art" aria-hidden="true">
-              <img
-                src={`${import.meta.env.BASE_URL}art/v4-atmosphere.webp`}
-                alt=""
-                decoding="async"
-                style={{ transform: atmoTransform }}
-              />
-              <div className="full-art__scrim full-art__scrim--semaphore" />
-            </div>
-
-            <div className="scene-hud scene-hud--semaphore">
-              <div className="semaphore-top">
-                <div className="caption-strip caption-strip--paper caption-strip--slot">
-                  {USER_COPY.atmosphere.kicker && (
-                    <span className="caption-strip__kicker">{USER_COPY.atmosphere.kicker}</span>
-                  )}
-                  {USER_COPY.atmosphere.title && (
-                    <h2 className="semaphore-title">{USER_COPY.atmosphere.title}</h2>
-                  )}
-                  {USER_COPY.atmosphere.line && (
-                    <p className="caption-strip__line">{USER_COPY.atmosphere.line}</p>
-                  )}
-                </div>
-
-                {USER_COPY.atmosphere.stamp && (
-                  <span className="sfx-stamp sfx-stamp--cobalt">{USER_COPY.atmosphere.stamp}</span>
-                )}
-              </div>
-
-              <div className="semaphore-actions">
-                <a
-                  href={SITE_LINKS.drunkenLive}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="orb-cue orb-cue--cobalt"
-                  aria-label="Open live web app"
-                >
-                  {USER_COPY.atmosphere.orbLabel && <span>{USER_COPY.atmosphere.orbLabel}</span>}
-                  <ArrowUpRight size={22} aria-hidden="true" />
-                </a>
-
-                <div className="semaphore-btn-stack">
-                  <button
-                    type="button"
-                    id="detail-btn-semaphore"
-                    className="btn-comic btn-comic--primary"
-                    aria-label="Open details"
-                    onClick={() => setActiveModal(semaphoreChapter)}
-                  >
-                    <BookOpen size={16} aria-hidden="true" />
-                  </button>
-
-                  <a
-                    href={SITE_LINKS.drunkenRepo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-comic btn-comic--secondary"
-                    aria-label="Open GitHub repository"
-                  >
-                    <GithubIcon size={16} />
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <RooftopInteractiveScene
+          chapter={semaphoreChapter}
+          motionPaused={motionPaused}
+          onOpenDetail={setActiveModal}
+        />
 
         <InkWipeTransition
           topColor="#080a10"
@@ -471,54 +373,9 @@ export default function App() {
         />
 
         {/* ============================================================
-            SCENE 07 — BACK COVER (Blank title slot + clean social links)
+            SCENE 07 — GRAPHIC-NOVEL BACK COVER
             ============================================================ */}
-        <section id="epilogue" className="backcover-section" aria-label="Back Cover">
-          <div className="backcover-card">
-            <div className="backcover-title-slot">
-              {USER_COPY.epilogue.title && (
-                <h2 className="backcover-title">{USER_COPY.epilogue.title}</h2>
-              )}
-            </div>
-
-            <div className="backcover-actions">
-              <a
-                href={`mailto:${SITE_LINKS.email}`}
-                className="btn-comic btn-comic--primary"
-                aria-label="Email"
-              >
-                <Mail size={18} aria-hidden="true" />
-              </a>
-              <a
-                href={SITE_LINKS.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-comic btn-comic--secondary"
-                aria-label="LinkedIn"
-              >
-                <LinkedinIcon size={18} />
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-              <a
-                href={SITE_LINKS.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-comic btn-comic--ghost"
-                aria-label="GitHub"
-              >
-                <GithubIcon size={18} />
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          {(USER_COPY.epilogue.footerLeft || USER_COPY.epilogue.footerRight) && (
-            <footer className="site-footer">
-              <span>{USER_COPY.epilogue.footerLeft}</span>
-              <span>{USER_COPY.epilogue.footerRight}</span>
-            </footer>
-          )}
-        </section>
+        <BackCoverScene />
       </main>
 
       <ProjectPanelModal
